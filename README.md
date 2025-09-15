@@ -1,7 +1,7 @@
 # Symbol Frequency Counting (ASCII 32–47)
 
 Count how often each **symbol** in the ASCII range **32–47** appears in a text file:
-32..47 -> SPACE ! " # $ % & ' ( ) * + , - . /
+`32..47 -> SPACE ! " # $ % & ' ( ) * + , - . /`.
 Everything **outside** this range is ignored.
 
 
