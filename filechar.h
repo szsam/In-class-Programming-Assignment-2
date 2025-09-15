@@ -5,9 +5,12 @@
 
 #include <stdbool.h>
 
-#define ALPHABET_SIZE (26)
+/* ASCII range for symbols: 32 (' ') through 47 ('/') inclusive */
+#define SYMBOL_FIRST (32)
+#define SYMBOL_LAST  (47)
+#define SYMBOL_COUNT (SYMBOL_LAST - SYMBOL_FIRST + 1)
 
-bool countLetters(const char *filename, int counts[]);
+bool countSymbols(const char *filename, int counts[]);
 void printCounts(const int counts[]);
 
 #endif /* FILECHAR_H */

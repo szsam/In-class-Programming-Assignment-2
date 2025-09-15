@@ -6,7 +6,7 @@ LDFLAGS ?=
 LDLIBS  ?=
 
 # ---- Project layout ---------------------------------------------------------
-PROG := lettercount
+PROG := symbolcount
 SRCS := $(wildcard *.c)
 OBJS := $(SRCS:.c=.o)
 DEPS := $(OBJS:.o=.d)

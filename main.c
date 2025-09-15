@@ -14,9 +14,11 @@ int main(int argc, char **argv) {
     return EXIT_FAILURE;
   }
 
-  int counts[ALPHABET_SIZE];
-  if (!countLetters(argv[1], counts)) {
-    fprintf(stderr, "Error: cannot open '%s'\n", argv[1]);
+  const char *filename = argv[1];
+  int counts[SYMBOL_COUNT];
+
+  if (!countSymbols(filename, counts)) {
+    fprintf(stderr, "Error: could not open file '%s'\n", filename);
     return EXIT_FAILURE;
   }
 

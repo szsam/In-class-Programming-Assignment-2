@@ -1,12 +1,14 @@
-# Letter Frequency Counter
+# Symbol Frequency Counting (ASCII 32–47)
 
-Count how often each English letter (`a`–`z`) appears in a text file. The count is **case-insensitive** and **non-letters are ignored**.
+Count how often each **symbol** in the ASCII range **32–47** appears in a text file:
+32..47 -> SPACE ! " # $ % & ' ( ) * + , - . /
+Everything **outside** this range is ignored.
 
 
 ## Files in this assignment
-- `filechar.h` — provided interface
-- `filechar.c` — **you edit this** (fill in two TODOs)
-- `Makefile` — provided
+- `filechar.c` — **You will edit this file.** Implement two small parts marked with `TODO (student)`.
+- `filechar.h` — Provided. Declares constants and function prototypes.
+- `Makefile` — Provided. Builds the program and runs tests.
 - `inputs_char/` — test input files
 - `expected_char/` — expected outputs
 - `out_char/` — test outputs written here when you run tests
@@ -14,19 +16,14 @@ Count how often each English letter (`a`–`z`) appears in a text file. The coun
 ## What you must implement
 Open `filechar.c` and complete the **two** TODOs:
 
-1) `static inline int char_to_index(int ch)`
-   - Return an index in the range `0..25` for letters:
-     - `'a'`/`'A'` → `0`, `'b'`/`'B'` → `1`, …, `'z'`/`'Z'` → `25`
-   - For any non-letter, return `-1`
-   - Hint: use `isalpha`/`tolower`.
+1. **`char_to_index`**
+   - Map a character to a `0..15` index where `0` = ASCII 32 (`' '`), `1` = ASCII 33 (`'!'`), …, `15` = ASCII 47 (`'/'`).
+   - Return `-1` if the character is **not** in `[32, 47]`.
 
-2) The read loop inside `bool countLetters(const char *filename, int counts[])`
-   - Read the file **one character at a time** using `fgetc`
-   - For each character:
-     - Map it to an index using `char_to_index`
-     - If the index is valid, increment `counts[index]`
-   - Read until end of file
-   - `counts` must end up holding the **number of times** that each letter occurred in the file, case-insensitive.
+2. **Main counting loop in `countSymbols`**
+   - Read the file one character at a time using `fgetc`.
+   - For each character, call `char_to_index`. If the index is valid, increment `counts[index]`.
+   - `counts` must end with the total number of occurance for each of the 16 symbols.
 
 Everything else is provided.
 
@@ -45,22 +42,18 @@ Everything else is provided.
 
 ## Expected program behavior (I/O contract)
 - Your executable (built by the Makefile) will be run with a argument: the input filename.
-- It should print **26 lines** to `stdout`, one per letter:
+- It should print one line per symbol in ascending ASCII order, as:
 ```text
-a COUNT
-b COUNT
-...
-z COUNT
-```
-Example:
-```text
-a 12
-b 0
-c 4
-...
-z 1
+<symbol> <count>
 ```
 
+Example of the first few lines (note: the first line begins with a literal space character):
+```test
+  12
+! 7
+" 0
+...
+```
 
 `printCounts` (already provided) handles this formatting---you just need to compute the `counts` array correctly.
 
